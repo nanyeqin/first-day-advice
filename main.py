@@ -6,15 +6,17 @@
 import os
 
 SENTENCE = (
-    "Write down everything you assume on day one, then test the first "
-    "assumption before lunch — your job is turning guesses into checks."
+    "Write down every assumption on day one, then test the first before "
+    "lunch — your job is turning guesses into checks, not collecting them."
 )
 
 
 def main():
+    sentence = " ".join(SENTENCE.split())
+    assert "\n" not in sentence
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
+        f.write(sentence)
 
 
 if __name__ == "__main__":
